@@ -15,10 +15,12 @@
     { id: "academy",  label: "Εγκρίσεις Ακαδημίας" },
     { id: "shops",    label: "Καταστήματα & Προσφορές" },
     { id: "matches",  label: "Αγώνες & Κόστος Stream" },
+    { id: "cameras",  label: "Κάμερες" },
     { id: "reports",  label: "Οικονομικές Αναφορές" }
   ];
 
   const view = $("#adminView");
+  let current = null;   /* η σελίδα Κάμερες σταματά όταν φεύγουμε από αυτήν */
   let section = Store.get("admin:section", "desk");
 
   $("#logoutBtn").addEventListener("click", function () {
@@ -78,9 +80,19 @@
   }
 
   function render() {
+    if (current) { current.destroy(); current = null; }
     renderNav();
     view.innerHTML = "";
-    ({ desk: viewDesk, academy: viewAcademy, shops: viewShops, matches: viewMatches, reports: viewReports })[section]();
+    const views = { desk: viewDesk, academy: viewAcademy, shops: viewShops, matches: viewMatches, cameras: viewCameras, reports: viewReports };
+    (views[section] || viewDesk)();
+  }
+
+  /* ======================================================================
+     Κάμερες: πώς φτάνει ο αγώνας στα μέλη
+     ====================================================================== */
+  function viewCameras() {
+    view.append(head("Διαχείριση · Κάμερες", "Πώς φτάνει ο αγώνας στα μέλη"));
+    current = window.ION_CAMERAS.mount(view, { liveHref: "web.html#live" });
   }
 
   /* ======================================================================
