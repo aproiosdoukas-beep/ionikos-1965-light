@@ -82,10 +82,11 @@
 }
 
 @media (max-width: 820px) {
-  .cam-flow { display: flex; overflow-x: auto; gap: 4px; padding-bottom: 6px; scrollbar-width: none; }
+  .cam-flow { display: flex; overflow-x: auto; gap: 10px; padding-bottom: 6px; scrollbar-width: none; }
   .cam-flow::-webkit-scrollbar { display: none; }
   .cam-flow::before { top: 26px; left: 32px; right: 32px; }
-  .cam-node { flex: 1 0 64px; min-width: 64px; }
+  .cam-node { flex: 1 0 72px; min-width: 72px; }
+  .cam-node b { font-size: 12.5px; }
   .cam-node__ic { width: 52px; height: 52px; }
   .cam-node small { display: none; }
   .cam-needs { grid-template-columns: 1fr; }
