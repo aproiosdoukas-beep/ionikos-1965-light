@@ -265,3 +265,6 @@ body { background: var(--bg); color: var(--text); }
 .screen-link { background: #fff; box-shadow: var(--shadow-sm); }
 .screen-link:hover { border-color: rgba(17, 19, 57, .18); box-shadow: var(--shadow-md); }
 .sw__chip { border-color: rgba(17, 19, 57, .12); }
+
+/* Κάμερες: σκούρο χρυσό για κείμενα πάνω σε λευκό (αντίθεση 4.5:1 και πάνω) */
+:root { --cam-gold-text: #8A6612; }
