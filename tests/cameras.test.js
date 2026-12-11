@@ -32,6 +32,24 @@ function minGap(players) {
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 run({
+  camera_steps_in_order() {
+    const { D } = loadCore();
+    assert.deepStrictEqual(Array.from(D.CAMERAS.steps, s => s.label), ["Κάμερα", "AI", "Ίντερνετ", "Εφαρμογή", "Αρχείο"]);
+  },
+
+  camera_copy_has_no_dashes() {
+    const { D } = loadCore();
+    const text = JSON.stringify(D.CAMERAS);
+    ["\u2014", "\u2013", "\u2212"].forEach(ch => assert.ok(text.indexOf(ch) === -1, "found a dash: " + ch));
+  },
+
+  camera_needs_and_archive() {
+    const { D } = loadCore();
+    assert.strictEqual(D.CAMERAS.needs.length, 3);
+    assert.strictEqual(D.CAMERAS.archive.length, 6);
+    assert.ok(D.CAMERAS.archive.filter(a => a.highlight).length >= 2, "fewer than 2 highlights");
+  },
+
   same_seed_same_match() {
     const S = sim();
     const a = S.createMatch(mulberry32(7)), b = S.createMatch(mulberry32(7));
