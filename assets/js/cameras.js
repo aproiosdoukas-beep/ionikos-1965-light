@@ -411,7 +411,6 @@
       drawScene(gO, 1280, 720, S.perspective(cam, 1280, 720), m, { boxes: false, minBall: 3, minH: 6 });
       if (active === 1) drawMap(gM, 720, 470, m, cam);
       draw(active, T);
-      gPoster.drawImage(src.out, 0, 0, 1280, 720);
     }
 
     /* ---- Ένας και μόνο βρόχος ---- */
@@ -441,6 +440,8 @@
     for (let i = 0; i < 120; i++) tick(1 / 60);
     setStep(0, false);
     render();
+    /* Το πλάνο του player μένει ακίνητο μέχρι να υπάρξει πραγματικό βίντεο. */
+    gPoster.drawImage(src.out, 0, 0, 1280, 720);
     start();
 
     return {
