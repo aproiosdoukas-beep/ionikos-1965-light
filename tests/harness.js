@@ -25,7 +25,7 @@ function makeStorage(seed) {
   });
 }
 
-function loadCore(seedStorage) {
+function loadCore(seedStorage, extraFiles = []) {
   const storage = makeStorage(seedStorage);
   const node = () => ({
     style: {}, classList: { toggle() {}, add() {}, remove() {} }, isConnected: false, innerHTML: "", textContent: "",
@@ -41,10 +41,10 @@ function loadCore(seedStorage) {
   };
   ctx.window = ctx;
   vm.createContext(ctx);
-  for (const f of ["assets/js/data.js", "assets/js/core.js"]) {
+  for (const f of ["assets/js/data.js", "assets/js/core.js"].concat(extraFiles)) {
     vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f });
   }
-  return { ION: ctx.ION, D: ctx.ION_DATA, storage: storage._map || storage };
+  return { ION: ctx.ION, D: ctx.ION_DATA, storage: storage._map || storage, ctx };
 }
 
 /* Μικρός runner: κάθε test με όνομα, τυπώνει ok/FAIL, exit code 1 σε αποτυχία. */
