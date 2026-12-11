@@ -34,7 +34,13 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 run({
   camera_steps_in_order() {
     const { D } = loadCore();
-    assert.deepStrictEqual(Array.from(D.CAMERAS.steps, s => s.label), ["Κάμερα", "AI", "Ίντερνετ", "Εφαρμογή", "Αρχείο"]);
+    assert.deepStrictEqual(Array.from(D.CAMERAS.steps, s => s.label), ["Κάμερα", "AI", "Εφαρμογή", "Αρχείο"]);
+  },
+
+  app_step_says_members_only() {
+    const { D } = loadCore();
+    const app = D.CAMERAS.steps.find(s => s.id === "app");
+    assert.ok(/ενεργή κάρτα/.test(app.text), "the app step must say only members with an active card can watch");
   },
 
   camera_copy_has_no_dashes() {

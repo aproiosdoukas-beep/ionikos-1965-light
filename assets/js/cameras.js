@@ -193,33 +193,6 @@
       gr.addColorStop(0, "#151a4a"); gr.addColorStop(1, "#06081a");
       g.fillStyle = gr; g.fillRect(0, 0, SW, SH);
     }
-    function mast(x, y, s) {
-      g.fillStyle = "#2A2D52"; g.fillRect(x - 6 * s, y, 12 * s, 300 * s);
-      g.fillStyle = "#161936"; g.strokeStyle = "#6E71C0"; g.lineWidth = 2;
-      g.beginPath(); g.roundRect(x - 60 * s, y - 50 * s, 120 * s, 56 * s, 16 * s); g.fill(); g.stroke();
-      [-28, 28].forEach(dx => {
-        g.fillStyle = "#07081A"; g.strokeStyle = "#CF9C1D"; g.lineWidth = 3;
-        g.beginPath(); g.arc(x + dx * s, y - 22 * s, 14 * s, 0, 7); g.fill(); g.stroke();
-      });
-    }
-    function packets(x0, y0, cx, cy, x1, y1, t, n) {
-      g.strokeStyle = "rgba(110,113,192,.35)"; g.lineWidth = 2; g.setLineDash([8, 8]);
-      g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(cx, cy, x1, y1); g.stroke(); g.setLineDash([]);
-      for (let k = 0; k < n; k++) {
-        const u = (t * 0.45 + k / n) % 1, a = (1 - u) * (1 - u), b = 2 * (1 - u) * u, c = u * u;
-        const px = a * x0 + b * cx + c * x1, py = a * y0 + b * cy + c * y1;
-        g.fillStyle = "#E2B54A"; g.beginPath(); g.arc(px, py, 6, 0, 7); g.fill();
-        g.fillStyle = "rgba(226,181,74,.25)"; g.beginPath(); g.arc(px, py, 12, 0, 7); g.fill();
-      }
-    }
-    function cloud(x, y, s) {
-      g.fillStyle = "#161936"; g.strokeStyle = "#6E71C0"; g.lineWidth = 2.5;
-      g.beginPath();
-      g.arc(x - 70 * s, y + 10 * s, 50 * s, Math.PI * 0.5, Math.PI * 1.5);
-      g.arc(x - 20 * s, y - 40 * s, 62 * s, Math.PI * 1.05, Math.PI * 1.85);
-      g.arc(x + 55 * s, y - 10 * s, 52 * s, Math.PI * 1.25, Math.PI * 0.5);
-      g.closePath(); g.fill(); g.stroke();
-    }
     function phone(x, y, w, h, inside) {
       g.fillStyle = "#000"; g.beginPath(); g.roundRect(x, y, w, h, 34); g.fill();
       g.strokeStyle = "#2A2D52"; g.lineWidth = 2; g.stroke();
@@ -242,18 +215,35 @@
       });
     }
 
-    return function draw(step, t) {
+    return function draw(id, t) {
       const OUT = src.out, PANO = src.pano, MAP = src.map;
       bg();
-      if (step === 0) {
-        mast(180, 330, 1.25);
-        g.fillStyle = "rgba(207,156,29,.08)";
-        g.beginPath(); g.moveTo(215, 300); g.lineTo(360, 170); g.lineTo(360, 610); g.closePath(); g.fill();
-        framed(PANO, 360, 170, 1200, 330);
-        label("Ο φακός: ολόκληρο το γήπεδο σε μία εικόνα", 360, 120, true);
-        g.fillStyle = "#8C8FB5"; g.font = "500 20px " + FONT;
-        g.fillText("Ιστός 6 έως 10 μέτρων στη σέντρα", 92, 720);
-      } else if (step === 1) {
+      if (id === "camera") {
+        /* Πίσω από την κάμερα: ο ιστός στη σέντρα, κάτω, και ό,τι βλέπει από πάνω */
+        const px = 60, py = 70, pw = 1480, ph = 407;
+        const cx = 800, cy = 700;
+        g.fillStyle = "rgba(207,156,29,.09)";
+        g.beginPath(); g.moveTo(cx - 34, cy - 22); g.lineTo(px, py + ph); g.lineTo(px + pw, py + ph); g.lineTo(cx + 34, cy - 22); g.closePath(); g.fill();
+        g.strokeStyle = "rgba(226,181,74,.55)"; g.lineWidth = 2; g.setLineDash([10, 10]);
+        g.beginPath(); g.moveTo(cx - 34, cy - 22); g.lineTo(px, py + ph); g.moveTo(cx + 34, cy - 22); g.lineTo(px + pw, py + ph); g.stroke();
+        g.setLineDash([]);
+        framed(PANO, px, py, pw, ph);
+        label("Ό,τι βλέπει η κάμερα: όλο το γήπεδο σε μία εικόνα", px + 16, py + 16, true);
+        /* ιστός */
+        const mg = g.createLinearGradient(cx - 9, 0, cx + 9, 0);
+        mg.addColorStop(0, "#1b1f45"); mg.addColorStop(0.5, "#3a3f75"); mg.addColorStop(1, "#1b1f45");
+        g.fillStyle = mg; g.fillRect(cx - 9, cy + 20, 18, 900 - cy - 20);
+        /* κάμερα, από πίσω */
+        g.fillStyle = "#161936"; g.strokeStyle = "#6E71C0"; g.lineWidth = 2.5;
+        g.beginPath(); g.roundRect(cx - 78, cy - 30, 156, 58, 18); g.fill(); g.stroke();
+        g.fillStyle = "#CF9C1D"; g.beginPath(); g.roundRect(cx - 52, cy - 34, 104, 8, 4); g.fill();
+        g.fillStyle = "#10B981"; g.beginPath(); g.arc(cx + 54, cy + 4, 6, 0, 7); g.fill();
+        g.fillStyle = "#2A2D52"; g.fillRect(cx - 26, cy + 28, 52, 12);
+        g.textAlign = "center";
+        g.fillStyle = "#EEF0FA"; g.font = "700 20px " + FONT; g.fillText("Η κάμερα στον ιστό, στη σέντρα", cx, cy + 92);
+        g.fillStyle = "#8C8FB5"; g.font = "500 17px " + FONT; g.fillText("6 έως 10 μέτρα ύψος, έξω από την πλάγια γραμμή", cx, cy + 120);
+        g.textAlign = "left";
+      } else if (id === "ai") {
         framed(PANO, 40, 40, 1520, 418);
         label("1 · Πανόραμα και αναγνώριση", 56, 56);
         framed(OUT, 40, 488, 700, 394);
@@ -265,27 +255,7 @@
           g.fillStyle = "#E2B54A"; g.beginPath(); g.arc(1398, 560 + k * 70, 6, 0, 7); g.fill();
           g.fillStyle = "#D7D9F0"; g.fillText(s, 1414, 566 + k * 70);
         });
-      } else if (step === 2) {
-        framed(OUT, 60, 290, 520, 292);
-        label("Από την κάμερα", 76, 306, true);
-        cloud(800, 430, 1.25);
-        g.textAlign = "center";
-        g.fillStyle = "#EEF0FA"; g.font = "800 24px " + FONT; g.fillText("Ιωνικός TV", 790, 440);
-        g.fillStyle = "#8C8FB5"; g.font = "500 17px " + FONT; g.fillText("ελέγχει την κάρτα μέλους", 790, 470);
-        g.textAlign = "left";
-        packets(580, 436, 650, 380, 690, 430, t, 5);
-        [230, 450, 670].forEach((y, k) => {
-          packets(900, 430, 1060, y, 1240, y, t + k * 0.3, 4);
-          g.fillStyle = "#000"; g.beginPath(); g.roundRect(1250, y - 70, 84, 140, 16); g.fill();
-          g.strokeStyle = "#2A2D52"; g.lineWidth = 2; g.stroke();
-          g.save(); g.beginPath(); g.roundRect(1256, y - 64, 72, 128, 12); g.clip();
-          g.drawImage(OUT, 1216, y - 26, 152, 86); g.restore();
-          g.fillStyle = "#10B981"; g.beginPath(); g.arc(1360, y, 13, 0, 7); g.fill();
-          g.strokeStyle = "#07081A"; g.lineWidth = 3;
-          g.beginPath(); g.moveTo(1353, y); g.lineTo(1358, y + 5); g.lineTo(1367, y - 5); g.stroke();
-        });
-        g.fillStyle = "#8C8FB5"; g.font = "600 17px " + FONT; g.fillText("Μέλη με ενεργή συνδρομή", 1240, 790);
-      } else if (step === 3) {
+      } else if (id === "app") {
         phone(170, 90, 360, 720, (x, y, w) => {
           g.fillStyle = "#343795"; g.fillRect(x, y, w, 64);
           g.fillStyle = "#fff"; g.font = "800 18px " + FONT; g.fillText("ΙΩΝΙΚΟΣ TV", x + 18, y + 42);
@@ -406,11 +376,12 @@
 
     function render() {
       const Pp = S.panorama(1600, 440);
-      drawScene(gP, 1600, 440, Pp, m, { boxes: active === 1, minBall: 2.5, minH: 7 });
-      if (active === 1) drawCrop(gP, 1600, 440, Pp, cam);
+      const id = D.steps[active].id;
+      drawScene(gP, 1600, 440, Pp, m, { boxes: id === "ai", minBall: 2.5, minH: 7 });
+      if (id === "ai") drawCrop(gP, 1600, 440, Pp, cam);
       drawScene(gO, 1280, 720, S.perspective(cam, 1280, 720), m, { boxes: false, minBall: 3, minH: 6 });
-      if (active === 1) drawMap(gM, 720, 470, m, cam);
-      draw(active, T);
+      if (id === "ai") drawMap(gM, 720, 470, m, cam);
+      draw(id, T);
     }
 
     /* ---- Ένας και μόνο βρόχος ---- */
