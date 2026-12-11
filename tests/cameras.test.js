@@ -1,6 +1,8 @@
 "use strict";
 const assert = require("assert");
 const { loadCore, run } = require("./harness");
+const fs = require("fs");
+const path = require("path");
 
 /* Σταθερός γεννήτορας τυχαίων, ώστε κάθε εκτέλεση να επαναλαμβάνεται. */
 function mulberry32(seed) {
@@ -41,6 +43,14 @@ run({
     const { D } = loadCore();
     const app = D.CAMERAS.steps.find(s => s.id === "app");
     assert.ok(/ενεργή κάρτα/.test(app.text), "the app step must say only members with an active card can watch");
+  },
+
+  camera_page_says_kontari() {
+    const { D } = loadCore();
+    const copy = JSON.stringify(D.CAMERAS);
+    const anim = fs.readFileSync(path.join(__dirname, "..", "assets/js/cameras.js"), "utf8");
+    [copy, anim].forEach((txt, i) => assert.ok(!/ιστ[όοού]ς?\b|ιστ[όο] /.test(txt), (i ? "cameras.js" : "copy") + " still says ιστός"));
+    assert.ok(/κοντάρι/.test(copy), "the copy should say κοντάρι");
   },
 
   camera_copy_has_no_dashes() {

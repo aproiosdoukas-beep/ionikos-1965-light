@@ -219,7 +219,7 @@
       const OUT = src.out, PANO = src.pano, MAP = src.map;
       bg();
       if (id === "camera") {
-        /* Πίσω από την κάμερα: ο ιστός στη σέντρα, κάτω, και ό,τι βλέπει από πάνω */
+        /* Πίσω από την κάμερα: το κοντάρι στη σέντρα, κάτω, και ό,τι βλέπει από πάνω */
         const px = 60, py = 70, pw = 1480, ph = 407;
         const cx = 800, cy = 700;
         g.fillStyle = "rgba(207,156,29,.09)";
@@ -229,7 +229,7 @@
         g.setLineDash([]);
         framed(PANO, px, py, pw, ph);
         label("Ό,τι βλέπει η κάμερα: όλο το γήπεδο σε μία εικόνα", px + 16, py + 16, true);
-        /* ιστός */
+        /* κοντάρι */
         const mg = g.createLinearGradient(cx - 9, 0, cx + 9, 0);
         mg.addColorStop(0, "#1b1f45"); mg.addColorStop(0.5, "#3a3f75"); mg.addColorStop(1, "#1b1f45");
         g.fillStyle = mg; g.fillRect(cx - 9, cy + 20, 18, 900 - cy - 20);
@@ -240,7 +240,7 @@
         g.fillStyle = "#10B981"; g.beginPath(); g.arc(cx + 54, cy + 4, 6, 0, 7); g.fill();
         g.fillStyle = "#2A2D52"; g.fillRect(cx - 26, cy + 28, 52, 12);
         g.textAlign = "center";
-        g.fillStyle = "#EEF0FA"; g.font = "700 20px " + FONT; g.fillText("Η κάμερα στον ιστό, στη σέντρα", cx, cy + 92);
+        g.fillStyle = "#EEF0FA"; g.font = "700 20px " + FONT; g.fillText("Η κάμερα στο κοντάρι, στη σέντρα", cx, cy + 92);
         g.fillStyle = "#8C8FB5"; g.font = "500 17px " + FONT; g.fillText("6 έως 10 μέτρα ύψος, έξω από την πλάγια γραμμή", cx, cy + 120);
         g.textAlign = "left";
       } else if (id === "ai") {
