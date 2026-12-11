@@ -53,6 +53,13 @@ run({
     assert.ok(/κοντάρι/.test(copy), "the copy should say κοντάρι");
   },
 
+  no_video_slot() {
+    const { D } = loadCore();
+    assert.strictEqual(D.CAMERAS.video, undefined, "the video copy should be gone");
+    const anim = fs.readFileSync(path.join(__dirname, "..", "assets/js/cameras.js"), "utf8");
+    assert.ok(!/cam-video|cam-player|cam-poster/.test(anim), "cameras.js still builds the video slot");
+  },
+
   camera_copy_has_no_dashes() {
     const { D } = loadCore();
     const text = JSON.stringify(D.CAMERAS);

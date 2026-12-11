@@ -345,16 +345,10 @@
     const capT = el("h3"), capP = el("p");
     const caption = el("div", { class: "cam-cap" }, [capN, el("div", {}, [capT, capP])]);
     const needs = el("div", { class: "cam-needs" }, D.needs.map(n => el("div", { class: "card cam-need" }, [el("b", { text: n.title }), el("span", { text: n.text })])));
-    const poster = el("canvas", { class: "cam-poster", width: "1280", height: "720", "aria-hidden": "true" });
-    const video = el("section", { class: "cam-video" }, [
-      el("h3", { text: D.video.title }),
-      el("div", { class: "cam-player" }, [poster, el("div", { class: "cam-player__note" }, [el("span", { text: D.video.note })])])
-    ]);
-    root.append(top, flow, stage, caption, needs, video);
+    root.append(top, flow, stage, caption, needs);
     container.appendChild(root);
 
     const draw = makeStage(canvas.getContext("2d"), 1600, 900, src);
-    const gPoster = poster.getContext("2d");
 
     /* ---- Ξενάγηση ---- */
     let active = 0, stepT = 0, holdUntil = 0, T = 0, frames = 0;
@@ -411,8 +405,6 @@
     for (let i = 0; i < 120; i++) tick(1 / 60);
     setStep(0, false);
     render();
-    /* Το πλάνο του player μένει ακίνητο μέχρι να υπάρξει πραγματικό βίντεο. */
-    gPoster.drawImage(src.out, 0, 0, 1280, 720);
     start();
 
     return {
