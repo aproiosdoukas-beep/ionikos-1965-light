@@ -23,5 +23,11 @@ run({
   every_role_can_reach_it() {
     ["index.html", "app.html", "web.html", "scanner.html", "merchant.html"].forEach(f =>
       assert.ok(read(f).includes('href="cameras.html"'), f + " has no link to cameras.html"));
+  },
+  home_hero_has_cameras_button() {
+    const html = read("index.html");
+    const m = html.match(/<div class="cluster">([\s\S]*?)<\/div>/);
+    assert.ok(m, "home hero has no button row");
+    assert.ok(/<a class="btn[^"]*" href="cameras\.html">Κάμερες<\/a>/.test(m[1]), "home hero buttons have no Κάμερες button");
   }
 });
